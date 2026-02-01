@@ -1,26 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Lato:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background-start: #f5ebe0;
+  --background-end: #e6d5c3;
+  --card-bg: #fffbf7;
+  --warm-accent: #d4a574;
+  --warm-brown: #5c4033;
+  --warm-brown-light: #8b6914;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--background-start);
+  --color-foreground: var(--warm-brown);
+  --color-warm-accent: var(--warm-accent);
+  --color-warm-brown: var(--warm-brown);
+  --color-card-bg: var(--card-bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+  color: var(--warm-brown);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+}
+
+.quiz-heading {
+  font-family: 'Libre Baskerville', serif;
+  color: var(--warm-brown);
+  font-weight: 700;
+}
+
+.quiz-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(92, 64, 51, 0.1);
+  max-width: 500px;
+  width: 100%;
+}
+
+.answer-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, #faf7f4 0%, #f5ebe0 100%);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 1rem;
+  color: var(--warm-brown);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.answer-button:hover {
+  border-color: var(--warm-accent);
+  background: linear-gradient(135deg, #fff 0%, #faf7f4 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 165, 116, 0.2);
+}
+
+.answer-button:active {
+  transform: translateY(0);
+}
+
+.retake-button {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--warm-accent) 0%, #c9956a 100%);
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.retake-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+}
+
+.retake-button:active {
+  transform: translateY(0);
+}
+
+.result-item {
+  padding: 1rem;
+  background: linear-gradient(135deg, #faf7f4 0%, #f5ebe0 100%);
+  border-radius: 16px;
 }
